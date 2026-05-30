@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Student Dashboard | Quest Attendance Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f0f4f8;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: #0a2a3b;
+            color: white;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .nav-brand i {
+            font-size: 22px;
+            color: #f39c12;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        #welcomeMsg {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        .logout-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: #c0392b;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 5%;
+            flex: 1;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #0a2a3b;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 50px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Card */
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .card h3 {
+            color: #0a2a3b;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            border-left: 4px solid #f39c12;
+            padding-left: 15px;
+        }
+
+        .card h3 i {
+            margin-right: 10px;
+            color: #f39c12;
+        }
+
+        /* Stats Table */
+        .stats-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .stats-table th, .stats-table td {
+            padding: 12px 15px;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+        }
+
+        .stats-table th {
+            background: #0a2a3b;
+            color: white;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .stats-table td {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .percentage-high {
+            color: #2ecc71;
+            font-weight: bold;
+        }
+
+        .percentage-low {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+
+        /* Attendance Table */
+        .attendance-table {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background: #f8fafc;
+            font-weight: 600;
+            color: #0a2a3b;
+            font-size: 0.85rem;
+        }
+
+        td {
+            font-size: 0.85rem;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .status-present { background: #2ecc71; color: white; }
+        .status-absent { background: #e74c3c; color: white; }
+        .status-leave { background: #f39c12; color: white; }
+
+        /* Download Button */
+        .download-btn {
+            background: #0a2a3b;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .download-btn:hover {
+            background: #f39c12;
+            color: #0a2a3b;
+        }
+
+        .download-section {
+            text-align: center;
+        }
+
+        /* Footer */
+        .footer {
+            background: #0a2a3b;
+            color: white;
+            padding: 20px 5%;
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        .footer p {
+            font-size: 0.7rem;
+            color: #888;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #333;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 0.8rem;
+            z-index: 2000;
+        }
+
+        /* Student Info */
+        .student-info {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+
+        .student-info p {
+            font-size: 0.9rem;
+        }
+
+        .student-info strong {
+            color: #0a2a3b;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                text-align: center;
+            }
+            .nav-right {
+                width: 100%;
+                justify-content: center;
+            }
+            .stats-table th, .stats-table td {
+                padding: 8px;
+                font-size: 0.75rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .container {
+                padding: 20px 4%;
+            }
+            .card {
+                padding: 18px;
+            }
+            th, td {
+                padding: 8px;
+                font-size: 0.75rem;
+            }
+            .download-btn {
+                width: 100%;
+                justify-content: center;
+            }
+            .student-info {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-brand">
+        <i class="fas fa-graduation-cap"></i>
+        <span>Iqra School Student Portal.</span>
+    </div>
+    <div class="nav-right">
+        <span id="welcomeMsg"></span>
+        <button class="logout-btn" onclick="logout()">
+            <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+    </div>
+</nav>
+
+<div class="container">
+    <div id="loadingSpinner" class="spinner"></div>
+    <div id="dashboardContent" style="display: none;">
+        
+        <!-- Student Info -->
+        <div class="card" id="studentInfoCard"></div>
+
+        <!-- Stats Table -->
+        <div class="card">
+            <h3><i class="fas fa-chart-line"></i> Attendance Summary</h3>
+            <div class="attendance-table">
+                <table class="stats-table" id="statsTable">
+                    <thead>
+                        <tr>
+                            <th>Total Days</th>
+                            <th>Present</th>
+                            <th>Absent</th>
+                            <th>Leave</th>
+                            <th>Percentage</th>
+                        </tr>
+                    </thead>
+                    <tbody id="statsBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Current Week Attendance -->
+        <div class="card">
+            <h3><i class="fas fa-calendar-week"></i> Current Week Attendance</h3>
+            <div class="attendance-table">
+                <table id="currentWeekTable">
+                    <thead>
+                        <tr><th>Day</th><th>Date</th><th>Status</th></tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Download Monthly Report -->
+        <div class="card">
+            <div class="download-section">
+                <button class="download-btn" onclick="downloadMonthlyReport()">
+                    <i class="fas fa-download"></i> Download Monthly Attendance Report
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="footer">
+    <p>&copy;  2026 Iqra-Ul-Quran Najam Model School & College Ghotki. All rights reserved.</p>
+</footer>
+
+<script>
+    const API_BASE = 'http://localhost:5000/api';
+    
+    function getToken() { return localStorage.getItem('token'); }
+    
+    function showToast(msg, isError = true) {
+        let t = document.querySelector('.toast');
+        if (t) t.remove();
+        t = document.createElement('div');
+        t.className = 'toast';
+        t.style.background = isError ? '#e74c3c' : '#27ae60';
+        t.innerHTML = msg;
+        document.body.appendChild(t);
+        setTimeout(() => t.remove(), 3000);
+    }
+    
+    async function loadDashboard() {
+        const token = getToken();
+        if (!token) {
+            window.location.href = 'index.html';
+            return;
+        }
+        
+        try {
+            const res = await fetch(`${API_BASE}/student/dashboard`, {
+                headers: { 'Authorization': `Bearer ${token}` }
+            });
+            
+            if (!res.ok) throw new Error('Failed to load');
+            const data = await res.json();
+            
+            // Welcome message
+            document.getElementById('welcomeMsg').innerHTML = `Welcome, Mr/Ms ${data.student.full_name}`;
+            
+            // Student Info
+            document.getElementById('studentInfoCard').innerHTML = `
+                <div class="student-info">
+                    <p><strong><i class="fas fa-user"></i> Name:</strong> ${data.student.full_name}</p>
+                    <p><strong><i class="fas fa-user-friends"></i> Father Name:</strong> ${data.student.father_name || 'N/A'}</p>
+                    <p><strong><i class="fas fa-hashtag"></i> Roll No:</strong> ${data.student.roll_number || 'N/A'}</p>
+                    <p><strong><i class="fas fa-chalkboard"></i> Class:</strong> ${data.student.class || 'N/A'}</p>
+                    <p><strong><i class="fas fa-layer-group"></i> Section:</strong> ${data.student.section || 'N/A'}</p>
+                </div>
+            `;
+            
+            // Stats Table
+            const percentage = data.summary.percentage;
+            const percentageClass = percentage >= 75 ? 'percentage-high' : 'percentage-low';
+            
+            document.getElementById('statsBody').innerHTML = `
+                <tr>
+                    <td>${data.summary.total}</td>
+                    <td>${data.summary.present}</td>
+                    <td>${data.summary.absent}</td>
+                    <td>${data.summary.leave}</td>
+                    <td class="${percentageClass}">${percentage}%</td>
+                </tr>
+            `;
+            
+            // Current Week Table
+            const currentTbody = document.querySelector('#currentWeekTable tbody');
+            if (data.currentWeek && data.currentWeek.length > 0) {
+                currentTbody.innerHTML = data.currentWeek.map(day => `
+                    <tr>
+                        <td>${new Date(day.date).toLocaleDateString('en-US', { weekday: 'short' })}</td>
+                        <td>${new Date(day.date).toLocaleDateString()}</td>
+                        <td><span class="status-badge status-${day.status}">${day.status.toUpperCase()}</span></td>
+                    </tr>
+                `).join('');
+            } else {
+                currentTbody.innerHTML = '<tr><td colspan="3" style="text-align: center;">No attendance records found</td></tr>';
+            }
+            
+            document.getElementById('loadingSpinner').style.display = 'none';
+            document.getElementById('dashboardContent').style.display = 'block';
+            
+        } catch (error) {
+            console.error('Error:', error);
+            showToast('Error loading dashboard');
+            document.getElementById('loadingSpinner').style.display = 'none';
+        }
+    }
+    
+    function downloadMonthlyReport() {
+        const token = getToken();
+        if (!token) return;
+        
+        fetch(`${API_BASE}/student/dashboard`, {
+            headers: { 'Authorization': `Bearer ${token}` }
+        })
+        .then(res => res.json())
+        .then(data => {
+            const month = new Date().toLocaleString('default', { month: 'long', year: 'numeric' });
+            
+            let report = `========================================\n`;
+            report += `STUDENT ATTENDANCE REPORT\n`;
+            report += `========================================\n\n`;
+            report += `Month: ${month}\n`;
+            report += `----------------------------------------\n`;
+            report += `Student Name: ${data.student.full_name}\n`;
+            report += `Father Name: ${data.student.father_name || 'N/A'}\n`;
+            report += `Roll Number: ${data.student.roll_number || 'N/A'}\n`;
+            report += `Class: ${data.student.class || 'N/A'}\n`;
+            report += `Section: ${data.student.section || 'N/A'}\n`;
+            report += `----------------------------------------\n\n`;
+            report += `ATTENDANCE SUMMARY\n`;
+            report += `----------------------------------------\n`;
+            report += `Total Days: ${data.summary.total}\n`;
+            report += `Present Days: ${data.summary.present}\n`;
+            report += `Absent Days: ${data.summary.absent}\n`;
+            report += `Leave Days: ${data.summary.leave}\n`;
+            report += `Overall Percentage: ${data.summary.percentage}%\n`;
+            report += `----------------------------------------\n\n`;
+            report += `CURRENT WEEK ATTENDANCE\n`;
+            report += `----------------------------------------\n`;
+            if (data.currentWeek && data.currentWeek.length > 0) {
+                data.currentWeek.forEach(day => {
+                    const date = new Date(day.date).toLocaleDateString();
+                    report += `${date}: ${day.status.toUpperCase()}\n`;
+                });
+            } else {
+                report += `No attendance records found\n`;
+            }
+            report += `\n========================================\n`;
+            report += `Generated by Quest Attendance Portal\n`;
+            report += `========================================\n`;
+            
+            const blob = new Blob([report], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Attendance_Report_${month}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            showToast('✅ Report downloaded successfully!', false);
+        })
+        .catch(err => {
+            showToast('❌ Error generating report');
+        });
+    }
+    
+    function logout() {
+        localStorage.clear();
+        window.location.href = 'index.html';
+    }
+    
+    if (!getToken()) {
+        window.location.href = 'index.html';
+    } else {
+        loadDashboard();
+    }
+</script>
+</body>
+</html>

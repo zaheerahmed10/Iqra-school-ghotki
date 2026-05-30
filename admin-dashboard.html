@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Admin Dashboard | Iqra School</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f0f2f5;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* ========== NAVBAR ========== */
+        .navbar {
+            background: #0a2a3b;
+            color: white;
+            padding: 12px 16px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .nav-brand i {
+            font-size: 18px;
+            color: #f39c12;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        #welcomeMsg {
+            font-size: 0.7rem;
+            opacity: 0.9;
+        }
+
+        .logout-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.7rem;
+            transition: all 0.3s;
+        }
+
+        /* ========== CONTAINER ========== */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 15px;
+            flex: 1;
+        }
+
+        /* ========== TAB BUTTONS ========== */
+        .tab-buttons {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            background: white;
+            padding: 8px;
+            border-radius: 12px;
+        }
+
+        .tab-btn {
+            padding: 8px 14px;
+            background: #f0f2f5;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.7rem;
+            transition: all 0.3s;
+            flex: 1;
+            min-width: fit-content;
+            text-align: center;
+        }
+
+        .tab-btn i {
+            margin-right: 5px;
+            font-size: 0.7rem;
+        }
+
+        .tab-btn:hover {
+            background: #e0e7ef;
+        }
+
+        .tab-btn.active {
+            background: #0a2a3b;
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* ========== CARDS ========== */
+        .card {
+            background: white;
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .card h3 {
+            color: #0a2a3b;
+            margin-bottom: 15px;
+            border-left: 3px solid #f39c12;
+            padding-left: 10px;
+            font-size: 0.9rem;
+        }
+
+        .card h3 i {
+            margin-right: 6px;
+            color: #f39c12;
+        }
+
+        /* ========== FORMS ========== */
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 0.7rem;
+        }
+
+        .form-group label i {
+            color: #f39c12;
+            margin-right: 5px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.75rem;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #f39c12;
+        }
+
+        /* ========== SEARCH BOX ========== */
+        .search-box {
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+            font-size: 12px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 8px 10px 8px 32px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.75rem;
+        }
+
+        /* ========== TABLES ========== */
+        .table-responsive {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin: 0 -5px;
+            padding: 0 5px;
+        }
+
+        .users-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 480px;
+            font-size: 0.7rem;
+        }
+
+        .users-table th {
+            background: #0a2a3b;
+            color: white;
+            padding: 8px 6px;
+            text-align: left;
+            font-size: 0.65rem;
+        }
+
+        .users-table td {
+            padding: 6px;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 0.65rem;
+        }
+
+        .section-title {
+            background: #f0f2f5;
+            padding: 8px 12px;
+            border-radius: 8px;
+            margin: 12px 0 8px;
+            font-weight: 600;
+            color: #0a2a3b;
+            font-size: 0.75rem;
+        }
+
+        .section-title i {
+            margin-right: 6px;
+            color: #f39c12;
+        }
+
+        .role-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-size: 0.55rem;
+            font-weight: 600;
+        }
+
+        .role-badge.student {
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+
+        .role-badge.teacher {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        /* Action Buttons */
+        .action-btn {
+            padding: 3px 8px;
+            margin: 0 2px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.6rem;
+            transition: all 0.3s;
+        }
+
+        .edit-btn {
+            background: #3498db;
+            color: white;
+        }
+
+        .delete-btn {
+            background: #e74c3c;
+            color: white;
+        }
+
+        /* Submit Button */
+        .submit-btn {
+            background: #0a2a3b;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.75rem;
+            margin-top: 10px;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        /* Teacher Attendance Table */
+        .teacher-att-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 350px;
+        }
+
+        .teacher-att-table th {
+            background: #0a2a3b;
+            color: white;
+            padding: 8px 6px;
+            text-align: left;
+            font-size: 0.65rem;
+        }
+
+        .teacher-att-table td {
+            padding: 8px 6px;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 0.65rem;
+        }
+
+        .att-radio-group {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .att-radio-group label {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            cursor: pointer;
+            font-size: 0.65rem;
+        }
+
+        .att-radio-group input {
+            width: 14px;
+            height: 14px;
+            margin: 0;
+            cursor: pointer;
+        }
+
+        .present-radio { color: #27ae60; }
+        .absent-radio { color: #e74c3c; }
+        .leave-radio { color: #f39c12; }
+
+        /* Footer */
+        .footer {
+            background: #0a2a3b;
+            color: white;
+            padding: 12px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .footer p {
+            font-size: 0.55rem;
+            color: #888;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 15px;
+            right: 15px;
+            left: 15px;
+            background: #333;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-size: 0.7rem;
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            text-align: center;
+        }
+
+        /* ========== RESPONSIVE - MOBILE FIRST ========== */
+        
+        /* Small Mobile (up to 480px) */
+        @media (max-width: 480px) {
+            .navbar {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .nav-right {
+                justify-content: center;
+                width: 100%;
+            }
+            
+            .tab-buttons {
+                flex-direction: column;
+            }
+            
+            .tab-btn {
+                width: 100%;
+                text-align: center;
+                padding: 8px;
+            }
+            
+            .card {
+                padding: 12px;
+            }
+            
+            .card h3 {
+                font-size: 0.85rem;
+            }
+            
+            .form-group input,
+            .form-group select {
+                padding: 8px;
+                font-size: 0.7rem;
+            }
+            
+            .users-table th,
+            .users-table td {
+                padding: 5px;
+                font-size: 0.6rem;
+            }
+            
+            .action-btn {
+                padding: 2px 6px;
+                font-size: 0.55rem;
+            }
+            
+            .teacher-att-table th,
+            .teacher-att-table td {
+                padding: 6px 4px;
+                font-size: 0.6rem;
+            }
+            
+            .att-radio-group {
+                flex-direction: column;
+                gap: 4px;
+                align-items: flex-start;
+            }
+            
+            .submit-btn {
+                padding: 8px;
+                font-size: 0.7rem;
+            }
+        }
+        
+        /* Mobile Landscape (481px to 768px) */
+        @media (min-width: 481px) and (max-width: 768px) {
+            .tab-buttons {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .tab-btn {
+                flex: 0 0 auto;
+            }
+            
+            .submit-btn {
+                width: auto;
+                min-width: 180px;
+            }
+        }
+        
+        /* Tablet (769px to 1024px) */
+        @media (min-width: 769px) {
+            .navbar {
+                padding: 15px 5%;
+                flex-direction: row;
+            }
+            
+            .nav-right {
+                width: auto;
+                justify-content: flex-end;
+            }
+            
+            .container {
+                padding: 25px;
+            }
+            
+            .tab-buttons {
+                flex-wrap: wrap;
+                justify-content: flex-start;
+            }
+            
+            .tab-btn {
+                flex: 0 0 auto;
+                padding: 10px 20px;
+                font-size: 0.8rem;
+            }
+            
+            .submit-btn {
+                width: auto;
+                min-width: 200px;
+            }
+            
+            .att-radio-group {
+                flex-direction: row;
+            }
+            
+            .toast {
+                left: auto;
+                right: 20px;
+                min-width: 250px;
+            }
+        }
+        
+        /* Desktop (1025px and above) */
+        @media (min-width: 1025px) {
+            .container {
+                padding: 30px;
+            }
+            
+            .card {
+                padding: 25px;
+            }
+            
+            .users-table {
+                min-width: 600px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-brand">
+        <i class="fas fa-user-shield"></i>
+        <span>Iqra School Admin Portal</span>
+    </div>
+    <div class="nav-right">
+        <span id="welcomeMsg"></span>
+        <button class="logout-btn" onclick="logout()">
+            <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="tab-buttons">
+        <button class="tab-btn active" onclick="showTab('addTeacher')">
+            <i class="fas fa-chalkboard-teacher"></i> Add Teacher
+        </button>
+        <button class="tab-btn" onclick="showTab('addStudent')">
+            <i class="fas fa-user-graduate"></i> Add Student
+        </button>
+        <button class="tab-btn" onclick="showTab('manageUsers')">
+            <i class="fas fa-users"></i> Manage Users
+        </button>
+        <button class="tab-btn" onclick="showTab('teacherAttendance')">
+            <i class="fas fa-calendar-check"></i> Teacher Attendance
+        </button>
+    </div>
+
+    <!-- Add Teacher Tab -->
+    <div id="addTeacher" class="tab-content active">
+        <div class="card">
+            <h3><i class="fas fa-chalkboard-teacher"></i> Add New Teacher</h3>
+            <form id="addTeacherForm">
+                <div class="form-group"><label><i class="fas fa-user"></i> Full Name</label><input type="text" id="teacherName" placeholder="Enter full name" required></div>
+                <div class="form-group"><label><i class="fas fa-id-card"></i> NIC</label><input type="text" id="teacherNic" placeholder="12345-6789012-3" required></div>
+                <div class="form-group"><label><i class="fas fa-envelope"></i> Email</label><input type="email" id="teacherEmail" placeholder="teacher@school.com" required></div>
+                <div class="form-group"><label><i class="fas fa-lock"></i> Password</label><input type="password" id="teacherPassword" placeholder="Enter password" required></div>
+                <div class="form-group"><label><i class="fas fa-book"></i> Subject</label><input type="text" id="teacherSubject" placeholder="Mathematics, Physics, etc." required></div>
+                <div class="form-group"><label><i class="fas fa-chalkboard"></i> Assigned Class</label><input type="text" id="teacherClass" placeholder="e.g., 10, 11, 12" required></div>
+                <div class="form-group"><label><i class="fas fa-layer-group"></i> Section</label><input type="text" id="teacherSection" placeholder="A, B, C" required></div>
+                <div class="form-group"><label><i class="fas fa-barcode"></i> Employee ID</label><input type="text" id="teacherEmpId" placeholder="EMP001" required></div>
+                <button type="submit" class="submit-btn"><i class="fas fa-plus-circle"></i> Add Teacher</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Student Tab -->
+    <div id="addStudent" class="tab-content">
+        <div class="card">
+            <h3><i class="fas fa-user-graduate"></i> Add New Student</h3>
+            <form id="addStudentForm">
+                <div class="form-group"><label><i class="fas fa-user"></i> Full Name</label><input type="text" id="studentName" placeholder="Enter full name" required></div>
+                <div class="form-group"><label><i class="fas fa-user-friends"></i> Father Name</label><input type="text" id="studentFather" placeholder="Father's name" required></div>
+                <div class="form-group"><label><i class="fas fa-hashtag"></i> Roll Number</label><input type="text" id="studentRoll" placeholder="S001" required></div>
+                <div class="form-group"><label><i class="fas fa-chalkboard"></i> Class</label><input type="text" id="studentClass" placeholder="e.g., 10, 11, 12" required></div>
+                <div class="form-group"><label><i class="fas fa-layer-group"></i> Section</label><input type="text" id="studentSection" placeholder="A, B, C" required></div>
+                <div class="form-group"><label><i class="fas fa-envelope"></i> Email</label><input type="email" id="studentEmail" placeholder="student@school.com" required></div>
+                <div class="form-group"><label><i class="fas fa-lock"></i> Password</label><input type="password" id="studentPassword" placeholder="Enter password" required></div>
+                <button type="submit" class="submit-btn"><i class="fas fa-plus-circle"></i> Add Student</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Manage Users Tab -->
+    <div id="manageUsers" class="tab-content">
+        <div class="card">
+            <h3><i class="fas fa-users"></i> Manage Users</h3>
+            
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchUsers" placeholder="Search by name, email, class or section..." onkeyup="filterUsers()">
+            </div>
+            
+            <div id="usersListContainer">
+                <div id="teachersSection"></div>
+                <div id="studentsSection"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Teacher Attendance Tab -->
+    <div id="teacherAttendance" class="tab-content">
+        <div class="card">
+            <h3><i class="fas fa-calendar-check"></i> Mark Teacher Attendance</h3>
+            <div class="form-group">
+                <label><i class="fas fa-calendar-alt"></i> Select Date</label>
+                <input type="date" id="attendanceDate" required>
+            </div>
+            <div class="table-responsive">
+                <div id="teacherAttendanceList">Loading teachers...</div>
+            </div>
+            <button type="button" class="submit-btn" onclick="submitTeacherAttendance()" style="margin-top: 15px;">
+                <i class="fas fa-save"></i> Submit All Attendance
+            </button>
+        </div>
+    </div>
+</div>
+
+<footer class="footer">
+    <p>&copy; 2026 Iqra-Ul-Quran Najam Model School & Collge Ghotki. All rights reserved.</p>
+</footer>
+
+<script>
+    const API_BASE = 'http://localhost:5000/api';
+    let allUsers = [];
+
+    function getToken() { return localStorage.getItem('token'); }
+
+    function showToast(msg, isError = true) {
+        let t = document.querySelector('.toast');
+        if (t) t.remove();
+        t = document.createElement('div');
+        t.className = 'toast';
+        t.style.background = isError ? '#e74c3c' : '#27ae60';
+        t.innerHTML = '<i class="fas ' + (isError ? 'fa-exclamation-triangle' : 'fa-check-circle') + '"></i> ' + msg;
+        document.body.appendChild(t);
+        setTimeout(() => t.remove(), 3000);
+    }
+
+    function showTab(tabName) {
+        document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(tabName).classList.add('active');
+        event.target.classList.add('active');
+        if (tabName === 'manageUsers') loadUsers();
+        if (tabName === 'teacherAttendance') loadTeacherAttendanceList();
+    }
+
+    async function loadUsers() {
+        const token = getToken();
+        if (!token) return;
+
+        try {
+            const res = await fetch(`${API_BASE}/admin/all-users`, {
+                headers: { 'Authorization': `Bearer ${token}` }
+            });
+            allUsers = await res.json();
+            displayUsers(allUsers);
+        } catch (e) {
+            document.getElementById('teachersSection').innerHTML = '<p style="color:red;">Error loading users</p>';
+        }
+    }
+
+    function displayUsers(users) {
+        const teachers = users.filter(u => u.role === 'teacher');
+        const students = users.filter(u => u.role === 'student');
+
+        let teachersHtml = `
+            <div class="section-title"><i class="fas fa-chalkboard-teacher"></i> Teachers (${teachers.length})</div>
+            <div class="table-responsive">
+                <table class="users-table">
+                    <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Class</th><th>Section</th><th>Actions</th></tr></thead>
+                    <tbody>
+        `;
+        if (teachers.length === 0) {
+            teachersHtml += '<tr><td colspan="6" style="text-align:center;">No teachers found</td></tr>';
+        } else {
+            teachers.forEach(t => {
+                teachersHtml += `
+                    <tr>
+                        <td>${t.id}</td>
+                        <td>${t.full_name}</td>
+                        <td>${t.email}</td>
+                        <td>${t.class || '-'}</td>
+                        <td>${t.section || '-'}</td>
+                        <td>
+                            <button class="action-btn edit-btn" onclick="editUser(${t.id})"><i class="fas fa-edit"></i> Edit</button>
+                            <button class="action-btn delete-btn" onclick="deleteUser(${t.id})"><i class="fas fa-trash"></i> Delete</button>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+        teachersHtml += '</tbody></table></div>';
+
+        let studentsHtml = `
+            <div class="section-title" style="margin-top: 15px;"><i class="fas fa-user-graduate"></i> Students (${students.length})</div>
+            <div class="table-responsive">
+                <table class="users-table">
+                    <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Class</th><th>Section</th><th>Actions</th></tr></thead>
+                    <tbody>
+        `;
+        if (students.length === 0) {
+            studentsHtml += '<tr><td colspan="6" style="text-align:center;">No students found</td></tr>';
+        } else {
+            students.forEach(s => {
+                studentsHtml += `
+                    <tr>
+                        <td>${s.id}</td>
+                        <td>${s.full_name}</td>
+                        <td>${s.email}</td>
+                        <td>${s.class || '-'}</td>
+                        <td>${s.section || '-'}</td>
+                        <td>
+                            <button class="action-btn edit-btn" onclick="editUser(${s.id})"><i class="fas fa-edit"></i> Edit</button>
+                            <button class="action-btn delete-btn" onclick="deleteUser(${s.id})"><i class="fas fa-trash"></i> Delete</button>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+        studentsHtml += '</tbody></table></div>';
+
+        document.getElementById('teachersSection').innerHTML = teachersHtml;
+        document.getElementById('studentsSection').innerHTML = studentsHtml;
+    }
+
+    function filterUsers() {
+        const searchTerm = document.getElementById('searchUsers').value.toLowerCase();
+        const filtered = allUsers.filter(user => 
+            user.full_name.toLowerCase().includes(searchTerm) ||
+            user.email.toLowerCase().includes(searchTerm) ||
+            (user.class && user.class.toLowerCase().includes(searchTerm)) ||
+            (user.section && user.section.toLowerCase().includes(searchTerm))
+        );
+        displayUsers(filtered);
+    }
+
+    function setDateRestrictions() {
+        const dateInput = document.getElementById('attendanceDate');
+        if (dateInput) {
+            const today = new Date().toISOString().split('T')[0];
+            dateInput.setAttribute('max', today);
+            dateInput.addEventListener('change', function() {
+                const selectedDate = new Date(this.value);
+                if (selectedDate.getDay() === 0) {
+                    showToast('❌ Attendance cannot be marked on Sunday!', true);
+                    this.value = '';
+                }
+            });
+        }
+    }
+
+    async function loadTeacherAttendanceList() {
+        const token = getToken();
+        if (!token) return;
+
+        try {
+            const res = await fetch(`${API_BASE}/admin/all-users`, {
+                headers: { 'Authorization': `Bearer ${token}` }
+            });
+            const users = await res.json();
+            const teachers = users.filter(u => u.role === 'teacher');
+
+            if (!teachers.length) {
+                document.getElementById('teacherAttendanceList').innerHTML = '<p>No teachers found</p>';
+                return;
+            }
+
+            let html = `<div class="table-responsive"><table class="teacher-att-table"><thead><tr><th>#</th><th>Teacher Name</th><th>Class</th><th>Section</th><th>Status</th></tr></thead><tbody>`;
+            teachers.forEach((teacher, index) => {
+                html += `
+                    <tr>
+                        <td>${index + 1}</td>
+                        <td>${teacher.full_name}</td>
+                        <td>${teacher.class || 'Not Assigned'}</td>
+                        <td>${teacher.section || 'Not Assigned'}</td>
+                        <td>
+                            <div class="att-radio-group">
+                                <label class="present-radio"><input type="radio" name="att_${teacher.id}" value="present"> Present</label>
+                                <label class="absent-radio"><input type="radio" name="att_${teacher.id}" value="absent"> Absent</label>
+                                <label class="leave-radio"><input type="radio" name="att_${teacher.id}" value="leave"> Leave</label>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+            html += '</tbody></table></div>';
+            document.getElementById('teacherAttendanceList').innerHTML = html;
+            setDateRestrictions();
+        } catch (e) {
+            document.getElementById('teacherAttendanceList').innerHTML = '<p style="color:red;">Error loading teachers</p>';
+        }
+    }
+
+    async function submitTeacherAttendance() {
+        const token = getToken();
+        const date = document.getElementById('attendanceDate').value;
+
+        if (!date) {
+            showToast('Please select a date', true);
+            return;
+        }
+
+        const selectedDate = new Date(date);
+        if (selectedDate.getDay() === 0) {
+            showToast('❌ Attendance cannot be marked on Sunday!', true);
+            return;
+        }
+
+        const res = await fetch(`${API_BASE}/admin/all-users`, {
+            headers: { 'Authorization': `Bearer ${token}` }
+        });
+        const users = await res.json();
+        const teachers = users.filter(u => u.role === 'teacher');
+
+        let submitted = 0, errors = 0;
+
+        for (const teacher of teachers) {
+            const radio = document.querySelector(`input[name="att_${teacher.id}"]:checked`);
+            if (radio) {
+                try {
+                    const attRes = await fetch(`${API_BASE}/admin/upload-teacher-attendance`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                        body: JSON.stringify({ teacher_id: teacher.id, date: date, status: radio.value })
+                    });
+                    if (attRes.ok) submitted++;
+                    else errors++;
+                } catch (e) { errors++; }
+            }
+        }
+
+        if (submitted > 0) {
+            showToast(`✅ Attendance marked for ${submitted} teacher(s)`, false);
+            document.querySelectorAll('input[type="radio"]').forEach(radio => radio.checked = false);
+            document.getElementById('attendanceDate').value = '';
+        } else {
+            showToast('❌ No attendance selected', true);
+        }
+    }
+
+    async function deleteUser(id) {
+        if (confirm('⚠️ Delete this user? This action cannot be undone!')) {
+            try {
+                const res = await fetch(`${API_BASE}/admin/delete-user/${id}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${getToken()}` }
+                });
+                const data = await res.json();
+                showToast(data.message, !res.ok);
+                if (res.ok) loadUsers();
+            } catch (e) { showToast('Delete failed'); }
+        }
+    }
+
+    async function editUser(id) {
+        const token = getToken();
+        if (!token) { showToast('Please login again', true); return; }
+
+        try {
+            const res = await fetch(`${API_BASE}/admin/all-users`, {
+                headers: { 'Authorization': `Bearer ${token}` }
+            });
+            const users = await res.json();
+            const user = users.find(u => u.id == id);
+
+            if (!user) { showToast('User not found', true); return; }
+
+            const newName = prompt('Edit Full Name:', user.full_name);
+            if (!newName) return;
+            const newEmail = prompt('Edit Email:', user.email);
+            if (!newEmail) return;
+            const newClass = prompt('Edit Class:', user.class || '');
+            const newSection = prompt('Edit Section:', user.section || '');
+
+            const updateRes = await fetch(`${API_BASE}/admin/update-user/${id}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                body: JSON.stringify({ full_name: newName, email: newEmail, class: newClass, section: newSection, role: user.role })
+            });
+            const result = await updateRes.json();
+            showToast(result.message, !updateRes.ok);
+            if (updateRes.ok) loadUsers();
+        } catch (error) { showToast('Error updating user'); }
+    }
+
+    document.getElementById('addTeacherForm')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const data = {
+            full_name: document.getElementById('teacherName').value,
+            nic: document.getElementById('teacherNic').value,
+            email: document.getElementById('teacherEmail').value,
+            password: document.getElementById('teacherPassword').value,
+            subject: document.getElementById('teacherSubject').value,
+            assigned_class: document.getElementById('teacherClass').value,
+            section: document.getElementById('teacherSection').value,
+            employee_id: document.getElementById('teacherEmpId').value
+        };
+        try {
+            const res = await fetch(`${API_BASE}/admin/add-teacher`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${getToken()}` },
+                body: JSON.stringify(data)
+            });
+            const result = await res.json();
+            showToast(result.message, !res.ok);
+            if (res.ok) e.target.reset();
+        } catch (e) { showToast('Error adding teacher'); }
+    });
+
+    document.getElementById('addStudentForm')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const data = {
+            full_name: document.getElementById('studentName').value,
+            father_name: document.getElementById('studentFather').value,
+            roll_number: document.getElementById('studentRoll').value,
+            class: document.getElementById('studentClass').value,
+            section: document.getElementById('studentSection').value,
+            email: document.getElementById('studentEmail').value,
+            password: document.getElementById('studentPassword').value
+        };
+        try {
+            const res = await fetch(`${API_BASE}/admin/add-student`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${getToken()}` },
+                body: JSON.stringify(data)
+            });
+            const result = await res.json();
+            showToast(result.message, !res.ok);
+            if (res.ok) e.target.reset();
+        } catch (e) { showToast('Error adding student'); }
+    });
+
+    function logout() { localStorage.clear(); window.location.href = 'index.html'; }
+
+    const userName = localStorage.getItem('userName');
+    if (userName) document.getElementById('welcomeMsg').innerHTML = `<i class="fas fa-user-cog"></i> Welcome ${userName}`;
+
+    if (!getToken()) window.location.href = 'index.html';
+</script>
+</body>
+</html>
